@@ -85,6 +85,7 @@ PROVIDER_MISTRAL = "mistral"
 PROVIDER_GROQ = "groq"
 PROVIDER_LEMONFOX = "lemonfox"
 PROVIDER_LOKUTOR = "lokutor"
+PROVIDER_NEXFORGE = "nexforge"
 PROVIDER_KOKORO = "kokoro"
 PROVIDER_CHATTERBOX = "chatterbox"
 PROVIDER_OPENROUTER = "openrouter"
@@ -314,6 +315,37 @@ PROVIDER_PRESETS: dict[str, dict[str, Any]] = {
         # ``speed`` is accepted but the current voice model speaks at its
         # own pace, so the slider is hidden as on Groq.
         "supports_speed": False,
+        "supports_extra_payload": False,
+        "supports_voice_listing": True,
+    },
+    PROVIDER_NEXFORGE: {
+        # NexForge Speech hosts Kokoro-82M behind an OpenAI-compatible
+        # ``/v1/audio/speech`` endpoint (English). ``tts-1``, ``tts-1-hd``,
+        # ``gpt-4o-mini-tts`` and ``kokoro`` are all accepted and served by
+        # the same model, so ``tts-1`` is offered as the alias existing
+        # setups already use. The 13 OpenAI voice names map to Kokoro
+        # voices; the picker reads the list from ``/v1/audio/voices``
+        # (``{"voices": [{"id", "name"}]}``, no key needed), and Kokoro
+        # ids or Kokoro-FastAPI style mixes such as ``af_bella+af_sky``
+        # can be typed.
+        "label": "NexForge Speech (hosted Kokoro)",
+        "title_name": "NexForge Speech",
+        "self_hosted": False,
+        "title_shows_host": False,
+        "url": "https://speech.nexforgeai.com/v1/audio/speech",
+        "default_model": "tts-1",
+        "model_catalog": ["tts-1", "tts-1-hd", "kokoro"],
+        "default_format": "mp3",
+        "voice_catalog": None,
+        "requires_api_key": True,
+        # aac is not encoded; the other formats come back as requested.
+        "allowed_formats": ["mp3", "opus", "wav", "flac", "pcm"],
+        "max_text_length": 4096,
+        "supports_streaming": True,
+        # The model is loaded on demand, so the first request after an
+        # idle period can take several seconds.
+        "supports_request_timeout": True,
+        "supports_speed": True,
         "supports_extra_payload": False,
         "supports_voice_listing": True,
     },

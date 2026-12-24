@@ -2,7 +2,7 @@
 
 # OpenAI TTS
 
-**Text-to-speech for Home Assistant from OpenAI, Mistral, Groq, Lemonfox, Kokoro, Chatterbox or any server that implements the OpenAI speech API.**
+**Text-to-speech for Home Assistant from OpenAI, Mistral, Groq, Lemonfox, NexForge Speech, Kokoro, Chatterbox or any server that implements the OpenAI speech API.**
 
 [![Release](https://img.shields.io/github/v/release/sfortis/openai_tts?logo=github)](https://github.com/sfortis/openai_tts/releases/latest)
 [![Stars](https://img.shields.io/github/stars/sfortis/openai_tts?logo=github)](https://github.com/sfortis/openai_tts/stargazers)
@@ -37,7 +37,7 @@ OpenAI TTS is a text-to-speech integration for Home Assistant that works with an
 
 ## Supported Providers
 
-Each integration entry starts from a preset. The preset fills in the endpoint, offers the models the provider is known to serve and decides where the voice list comes from. It hides the speed slider on Mistral, which rejects it, and on Groq, which ignores it, and it stops the slider at 1.5 on OpenAI Realtime. It shows the extra payload field only on the Custom and Chatterbox presets, and it limits the audio formats on Groq, Chatterbox, OpenRouter and OpenAI Realtime. The model field also accepts a typed model name on every preset.
+Each integration entry starts from a preset. The preset fills in the endpoint, offers the models the provider is known to serve and decides where the voice list comes from. It hides the speed slider on Mistral, which rejects it, and on Groq, which ignores it, and it stops the slider at 1.5 on OpenAI Realtime. It shows the extra payload field only on the Custom and Chatterbox presets, and it limits the audio formats on Groq, NexForge Speech, Chatterbox, OpenRouter and OpenAI Realtime. The model field also accepts a typed model name on every preset.
 
 | Provider | Where it runs | Voices in the picker | API key |
 |---|---|---|---|
@@ -46,6 +46,7 @@ Each integration entry starts from a preset. The preset fills in the endpoint, o
 | Mistral Voxtral | Cloud | The voices on your account, read live, up to a hundred | Required |
 | Groq (Orpheus) | Cloud | Six English Orpheus voices from a fixed list, or a typed name such as an Arabic voice | Required |
 | Lemonfox.ai (Kokoro) | Cloud | The English voices Lemonfox documents, from a fixed list, or a typed Kokoro voice name | Required |
+| NexForge Speech (Kokoro) | Cloud | English Kokoro voices, read live, or a typed Kokoro voice or mix | Required |
 | OpenRouter | Cloud | The voices each speech model accepts, read live | Required |
 | Kokoro-FastAPI | Self-hosted | The voice packs installed on the server, read live | Optional |
 | Chatterbox | Self-hosted | The voices on the server, read live | Optional |
